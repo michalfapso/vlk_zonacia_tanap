@@ -91,3 +91,42 @@ var psolBratislavaJprlZhlukyStyleMap = new OpenLayers.StyleMap({"default": new O
     return (z >= a.z && z <= a.zmax) ? "" : "none";
   }
 }})});
+
+// --- Plánovaná ťažba všetkých LC: ako štátne lesy; `neisty` = plocha dielca v pláne a v starej geometrii
+//     sa líši o viac ako 25 % (možné prečíslovanie) — prerušovaný obrys ---
+function psolEq(property, value, symbolizer) {
+  return new OpenLayers.Rule({
+    filter: new OpenLayers.Filter.Comparison({type: OpenLayers.Filter.Comparison.EQUAL_TO, property: property, value: value}),
+    symbolizer: symbolizer
+  });
+}
+var psolTazbaVsetkyStyle = new OpenLayers.Style({fillColor: "#E05A00", fillOpacity: 0.55, strokeColor: "#8A2E00", strokeWidth: 0.4});
+psolTazbaVsetkyStyle.addRules([
+  psolEq("neisty", 1, {fillOpacity: 0.3, strokeWidth: 2, strokeDashstyle: "dash"}),
+  new OpenLayers.Rule({elseFilter: true})
+]);
+var psolTazbaVsetkyStyleMap = new OpenLayers.StyleMap({"default": psolTazbaVsetkyStyle});
+// Ťažba, ktorú stará geometria dovolí umiestniť len na celý dielec
+var psolTazbaNepriradenaStyleMap = new OpenLayers.StyleMap({"default": new OpenLayers.Style({
+  fillColor: "#FFD54F", fillOpacity: 0.25, strokeColor: "#8A2E00", strokeWidth: 2, strokeDashstyle: "dot"
+})});
+// Hranice lesných celkov (ako PP Čergov)
+var psolLesneCelkyStyleMap = new OpenLayers.StyleMap({"default": new OpenLayers.Style({
+  strokeColor: "#8B5A2B", strokeWidth: 2.5, strokeDashstyle: "dashdot", fillOpacity: 0,
+  label: "${nazov}", fontColor: "#5D3A1A", fontSize: "12px", fontWeight: "bold", fontFamily: "Arial, sans-serif",
+  labelOutlineColor: "#FFFFFF", labelOutlineWidth: 3
+})});
+// --- Návrh ŠOP SR, S-CHKO Dunajské luhy (20.2.2025). `rozpor` = JPRL v oboch zoznamoch: purpurový hrubý obrys a popis ---
+function psolNavrhDlStyleMap(fill, stroke) {
+  var s = new OpenLayers.Style({fillColor: fill, fillOpacity: 0.5, strokeColor: stroke, strokeWidth: 1.2});
+  s.addRules([
+    psolEq("rozpor", 1, {
+      strokeColor: "#FF00C8", strokeWidth: 5, label: "ROZPOR ${jprl}", fontColor: "#C4009A", fontSize: "11px",
+      fontWeight: "bold", fontFamily: "Arial, sans-serif", labelOutlineColor: "#FFFFFF", labelOutlineWidth: 3
+    }),
+    new OpenLayers.Rule({elseFilter: true})
+  ]);
+  return new OpenLayers.StyleMap({"default": s});
+}
+var psolBezzasahDlStyleMap = psolNavrhDlStyleMap("#1450A0", "#0A2E60");
+var psolRiedkolesyDlStyleMap = psolNavrhDlStyleMap("#E6C200", "#7A6600");

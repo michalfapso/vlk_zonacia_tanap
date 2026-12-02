@@ -143,3 +143,61 @@ Heron.scratch.layermap.psol_bratislava_jprl_zhluky = new OpenLayers.Layer.Vector
     moveend: loadIfNeeded
   });
 })();
+
+// Celý LC Bratislava, všetky LC v pôsobnosti S-CHKO Malé Karpaty (scripts/generate_tazba_vek_layers.py)
+// a návrh ŠOP SR - DL (scripts/generate_stanovisko_dl_layers.py). Súbory sa sťahujú až pri zapnutí vrstvy.
+(function() {
+  function vrstva(id, nazov, subor, styleMap, kpl) {
+    var format = new OpenLayers.Format.GeoJSON({
+      internalProjection: new OpenLayers.Projection("EPSG:3857"), externalProjection: new OpenLayers.Projection("EPSG:4326"), ignoreExtraDims: true
+    });
+    if (kpl) {  // jeden lesný celok zo spoločného súboru
+      format.read = function() {
+        return OpenLayers.Format.GeoJSON.prototype.read.apply(this, arguments).filter(function(f) { return f.attributes.kpl === kpl; });
+      };
+    }
+    Heron.scratch.layermap[id] = new OpenLayers.Layer.Vector(nazov, {
+      protocol: new OpenLayers.Protocol.HTTP({url: "bratislava_psol/" + subor + ".geojson?v=1", format: format}),
+      strategies: [new OpenLayers.Strategy.Fixed()],
+      styleMap: styleMap,
+      isBaseLayer: false, hideInLegend: false, visibility: false
+    });
+  }
+  vrstva("psol_ba_lc_tazba", "PSoL Bratislava — Celý LC: Plánovaná ťažba", "ba_lc_tazba", psolTazbaVsetkyStyleMap);
+  vrstva("psol_ba_lc_tazba_nepriradena", "PSoL Bratislava — Celý LC: Ťažba určená len na celý dielec", "ba_lc_tazba_nepriradena", psolTazbaNepriradenaStyleMap);
+  vrstva("psol_ba_lc_vt1_4", "PSoL Bratislava — Celý LC: Vekové triedy VT1-4", "ba_lc_vt1_4", psolBratislavaVekStyleMap);
+  vrstva("psol_ba_lc_vt5_6", "PSoL Bratislava — Celý LC: VT5-6 (81-120r)", "ba_lc_vt5_6", psolBratislavaVT56StyleMap);
+  vrstva("psol_ba_lc_vt7", "PSoL Bratislava — Celý LC: VT7 (120+r)", "ba_lc_vt7", psolBratislavaVT7StyleMap);
+  vrstva("psol_dl_bezzasah", "bezzasah - navrh SOP SR - DL", "bezzasah_navrh_sop_dl", psolBezzasahDlStyleMap);
+  vrstva("psol_dl_riedkolesy", "riedkolesy - navrh SOP SR - DL", "riedkoles_navrh_sop_dl", psolRiedkolesyDlStyleMap);
+  vrstva("psol_mk_lesne_celky", "Malé Karpaty — Lesné celky (všetky)", "mk_lesne_celky", psolLesneCelkyStyleMap);
+  vrstva("psol_mk_tazba", "Malé Karpaty — Plánovaná ťažba (všetky LC)", "mk_tazba", psolTazbaVsetkyStyleMap);
+  vrstva("psol_mk_tazba_nepriradena", "Malé Karpaty — Ťažba určená len na celý dielec", "mk_tazba_nepriradena", psolTazbaNepriradenaStyleMap);
+  vrstva("psol_mk_vt1_4", "Malé Karpaty — Vekové triedy VT1-4", "mk_vt1_4", psolBratislavaVekStyleMap);
+  vrstva("psol_mk_vt5_6", "Malé Karpaty — VT5-6 (81-120r)", "mk_vt5_6", psolBratislavaVT56StyleMap);
+  vrstva("psol_mk_vt7", "Malé Karpaty — VT7 (120+r)", "mk_vt7", psolBratislavaVT7StyleMap);
+  [
+    ["GS118", "Bratislava"],
+    ["GS092", "Chtelnica"],
+    ["GS070", "Dechtice"],
+    ["GS112", "Galanta"],
+    ["GS067", "Hlohovec"],
+    ["VT010", "Jablonové"],
+    ["GS058", "Lozorno"],
+    ["GS068", "Majdán"],
+    ["GS072", "Martinský háj"],
+    ["GS074", "Mestské lesy Modra"],
+    ["GS076", "Mestské lesy Pezinok"],
+    ["GS095", "Moravany"],
+    ["GS101", "Nitra"],
+    ["GS075", "Pezinok"],
+    ["GS073", "Píla"],
+    ["GS059", "Sološnica"],
+    ["GS091", "Stará Turá"],
+    ["GS117", "Stupava"],
+    ["GS069", "Trstín"],
+    ["GS094", "Vrbové"]
+  ].forEach(function(lc) {
+    vrstva("psol_mk_lc_" + lc[0], "LC " + lc[1] + " (" + lc[0] + ")", "mk_lesne_celky", psolLesneCelkyStyleMap, lc[0]);
+  });
+})();

@@ -420,7 +420,46 @@ var treeTheme = [
                 {nodeType: "gx_layer", layer: "PSoL Bratislava — LESY SR: VT5-6 (81-120r)"},
                 {nodeType: "gx_layer", layer: "PSoL Bratislava — LESY SR: VT7 (120+r)"},
                 {nodeType: "gx_layer", layer: "CHA Devínske Karpaty — Návrh zonácie A/B (25.11.2026)"},
-                {nodeType: "gx_layer", layer: "PSoL Bratislava — JPRL (hranice a čísla, plán 2016-2025)"}
+                {nodeType: "gx_layer", layer: "PSoL Bratislava — JPRL (hranice a čísla, plán 2016-2025)"},
+                {nodeType: "gx_layer", layer: "PSoL Bratislava — Celý LC: Plánovaná ťažba"},
+                {nodeType: "gx_layer", layer: "PSoL Bratislava — Celý LC: Ťažba určená len na celý dielec"},
+                {nodeType: "gx_layer", layer: "PSoL Bratislava — Celý LC: Vekové triedy VT1-4"},
+                {nodeType: "gx_layer", layer: "PSoL Bratislava — Celý LC: VT5-6 (81-120r)"},
+                {nodeType: "gx_layer", layer: "PSoL Bratislava — Celý LC: VT7 (120+r)"},
+                {nodeType: "gx_layer", layer: "bezzasah - navrh SOP SR - DL"},
+                {nodeType: "gx_layer", layer: "riedkolesy - navrh SOP SR - DL"}
+        ]
+    },
+    {
+        text: "S-CHKO Malé Karpaty — plány lesov", expanded: false, draggable: true, children: [
+                {nodeType: "gx_layer", layer: "Malé Karpaty — Lesné celky (všetky)"},
+                {text: "Vybrané lesné celky", expanded: false, draggable: true, children: [
+                    {nodeType: "gx_layer", layer: "LC Bratislava (GS118)", text: "Bratislava"},
+                    {nodeType: "gx_layer", layer: "LC Chtelnica (GS092)", text: "Chtelnica"},
+                    {nodeType: "gx_layer", layer: "LC Dechtice (GS070)", text: "Dechtice"},
+                    {nodeType: "gx_layer", layer: "LC Galanta (GS112)", text: "Galanta"},
+                    {nodeType: "gx_layer", layer: "LC Hlohovec (GS067)", text: "Hlohovec"},
+                    {nodeType: "gx_layer", layer: "LC Jablonové (VT010)", text: "Jablonové"},
+                    {nodeType: "gx_layer", layer: "LC Lozorno (GS058)", text: "Lozorno"},
+                    {nodeType: "gx_layer", layer: "LC Majdán (GS068)", text: "Majdán"},
+                    {nodeType: "gx_layer", layer: "LC Martinský háj (GS072)", text: "Martinský háj"},
+                    {nodeType: "gx_layer", layer: "LC Mestské lesy Modra (GS074)", text: "Mestské lesy Modra"},
+                    {nodeType: "gx_layer", layer: "LC Mestské lesy Pezinok (GS076)", text: "Mestské lesy Pezinok"},
+                    {nodeType: "gx_layer", layer: "LC Moravany (GS095)", text: "Moravany"},
+                    {nodeType: "gx_layer", layer: "LC Nitra (GS101)", text: "Nitra"},
+                    {nodeType: "gx_layer", layer: "LC Pezinok (GS075)", text: "Pezinok"},
+                    {nodeType: "gx_layer", layer: "LC Píla (GS073)", text: "Píla"},
+                    {nodeType: "gx_layer", layer: "LC Sološnica (GS059)", text: "Sološnica"},
+                    {nodeType: "gx_layer", layer: "LC Stará Turá (GS091)", text: "Stará Turá"},
+                    {nodeType: "gx_layer", layer: "LC Stupava (GS117)", text: "Stupava"},
+                    {nodeType: "gx_layer", layer: "LC Trstín (GS069)", text: "Trstín"},
+                    {nodeType: "gx_layer", layer: "LC Vrbové (GS094)", text: "Vrbové"}
+                ]},
+                {nodeType: "gx_layer", layer: "Malé Karpaty — Plánovaná ťažba (všetky LC)"},
+                {nodeType: "gx_layer", layer: "Malé Karpaty — Ťažba určená len na celý dielec"},
+                {nodeType: "gx_layer", layer: "Malé Karpaty — Vekové triedy VT1-4"},
+                {nodeType: "gx_layer", layer: "Malé Karpaty — VT5-6 (81-120r)"},
+                {nodeType: "gx_layer", layer: "Malé Karpaty — VT7 (120+r)"}
         ]
     },
 // PSOL_BRATISLAVA_TREE_END
