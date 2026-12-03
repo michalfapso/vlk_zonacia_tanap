@@ -143,3 +143,21 @@ var psolCnMikropovodiaStyleMap = new OpenLayers.StyleMap({"default": new OpenLay
 }, {context: {
   popis: function(f) { return f.layer && f.layer.map && f.layer.map.getZoom() >= 12 ? f.attributes.id : ""; }
 }})});
+
+// --- Návrh ŠOP SR, PS CHKO Malé Karpaty: EFP1/EFP2 a rozdiely voči PS CHVÚ (popis kód: EFP v PS CHKO→PS CHVÚ, – = nie je v zozname) (scripts/generate_efp_sopsr_layers.py) ---
+function psolEfpStyleMap(fill, stroke) {
+  return new OpenLayers.StyleMap({"default": new OpenLayers.Style({
+    fillColor: fill, fillOpacity: 0.45, strokeColor: stroke, strokeWidth: 1, label: "${popis}", fontColor: stroke,
+    fontSize: "10px", fontFamily: "Arial, sans-serif", labelOutlineColor: "#FFFFFF", labelOutlineWidth: 3
+  }, {context: {
+    popis: function(f) { return f.layer && f.layer.map && f.layer.map.getZoom() >= 15 ? f.attributes.jprl : ""; }
+  }})});
+}
+var psolEfp1StyleMap = psolEfpStyleMap("#1B5E20", "#0B2E10");
+var psolEfp2StyleMap = psolEfpStyleMap("#7CB342", "#33691E");
+var psolEfpRozdielyStyleMap = new OpenLayers.StyleMap({"default": new OpenLayers.Style({
+  fillColor: "#FF00C8", fillOpacity: 0.1, strokeColor: "#C4009A", strokeWidth: 3, label: "${popis}", fontColor: "#C4009A",
+  fontSize: "10px", fontWeight: "bold", fontFamily: "Arial, sans-serif", labelOutlineColor: "#FFFFFF", labelOutlineWidth: 3
+}, {context: {
+  popis: function(f) { return f.layer && f.layer.map && f.layer.map.getZoom() >= 14 ? f.attributes.popis : ""; }
+}})});

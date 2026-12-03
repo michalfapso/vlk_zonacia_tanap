@@ -145,7 +145,7 @@ Heron.scratch.layermap.psol_bratislava_jprl_zhluky = new OpenLayers.Layer.Vector
 })();
 
 // Celý LC Bratislava, všetky LC v pôsobnosti S-CHKO Malé Karpaty (scripts/generate_tazba_vek_layers.py)
-// a návrh ŠOP SR - DL (scripts/generate_stanovisko_dl_layers.py). Súbory sa sťahujú až pri zapnutí vrstvy.
+// návrh ŠOP SR - DL (scripts/generate_stanovisko_dl_layers.py) a EFP z PS CHKO MK (scripts/generate_efp_sopsr_layers.py). Súbory sa sťahujú až pri zapnutí vrstvy.
 (function() {
   function vrstva(id, nazov, subor, styleMap, kpl) {
     var format = new OpenLayers.Format.GeoJSON({
@@ -173,6 +173,9 @@ Heron.scratch.layermap.psol_bratislava_jprl_zhluky = new OpenLayers.Layer.Vector
   vrstva("psol_mk_lesne_celky", "Malé Karpaty — Lesné celky (všetky)", "mk_lesne_celky", psolLesneCelkyStyleMap);
   vrstva("psol_cn_okrsky", "hniezdne okrsky CN", "cn_hniezdne_okrsky", psolCnOkrskyStyleMap);
   vrstva("psol_cn_mikropovodia", "mikropovodia mimo okrskov CN", "cn_mikropovodia", psolCnMikropovodiaStyleMap);
+  vrstva("psol_mk_efp1", "EFP1_návrh_šopsr_MK (bezzásah celoročný)", "efp1_navrh_sopsr_mk", psolEfp1StyleMap);
+  vrstva("psol_mk_efp2", "EFP2_návrh_šopsr_MK (bezzásah sezónny)", "efp2_navrh_sopsr_mk", psolEfp2StyleMap);
+  vrstva("psol_mk_efp_rozdiely", "EFP rozdiely PS CHKO a PS CHVÚ", "efp_rozdiely_chko_chvu", psolEfpRozdielyStyleMap);
   vrstva("psol_mk_tazba", "Malé Karpaty — Plánovaná ťažba (všetky LC)", "mk_tazba", psolTazbaVsetkyStyleMap);
   vrstva("psol_mk_tazba_nepriradena", "Malé Karpaty — Ťažba určená len na celý dielec", "mk_tazba_nepriradena", psolTazbaNepriradenaStyleMap);
   vrstva("psol_mk_vt1_4", "Malé Karpaty — Vekové triedy VT1-4", "mk_vt1_4", psolBratislavaVekStyleMap);
