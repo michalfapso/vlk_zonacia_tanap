@@ -431,7 +431,7 @@ var treeTheme = [
         ]
     },
     {
-        text: "S-CHKO Malé Karpaty — plány lesov", expanded: false, draggable: true, children: [
+        text: "S-CHKO Malé Karpaty — plány lesov", expanded: true, draggable: true, children: [
                 {nodeType: "gx_layer", layer: "hniezdne okrsky CN"},
                 {nodeType: "gx_layer", layer: "mikropovodia mimo okrskov CN"},
                 {nodeType: "gx_layer", layer: "EFP1_návrh_šopsr_MK (bezzásah celoročný)"},
