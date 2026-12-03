@@ -130,3 +130,16 @@ function psolNavrhDlStyleMap(fill, stroke) {
 }
 var psolBezzasahDlStyleMap = psolNavrhDlStyleMap("#1450A0", "#0A2E60");
 var psolRiedkolesyDlStyleMap = psolNavrhDlStyleMap("#E6C200", "#7A6600");
+
+// --- Hniezdne okrsky bociana čierneho a mikropovodia mimo nich (scripts/generate_cn_okrsky.py) ---
+var psolCnOkrskyStyleMap = new OpenLayers.StyleMap({"default": new OpenLayers.Style({
+  fillColor: "#2E7D6B", fillOpacity: 0.25, strokeColor: "#0B3D33", strokeWidth: 2.5,
+  label: "${okrsok}", fontColor: "#0B3D33", fontSize: "16px", fontWeight: "bold", fontFamily: "Arial, sans-serif",
+  labelOutlineColor: "#FFFFFF", labelOutlineWidth: 3
+})});
+var psolCnMikropovodiaStyleMap = new OpenLayers.StyleMap({"default": new OpenLayers.Style({
+  fillColor: "#FFB300", fillOpacity: 0.2, strokeColor: "#B23C00", strokeWidth: 1.5, label: "${popis}", fontColor: "#7A2900",
+  fontSize: "10px", fontFamily: "Arial, sans-serif", labelOutlineColor: "#FFFFFF", labelOutlineWidth: 3
+}, {context: {
+  popis: function(f) { return f.layer && f.layer.map && f.layer.map.getZoom() >= 12 ? f.attributes.id : ""; }
+}})});

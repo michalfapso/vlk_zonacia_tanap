@@ -255,6 +255,8 @@ layers = [
     Heron.scratch.layermap.psol_dl_bezzasah,
     Heron.scratch.layermap.psol_dl_riedkolesy,
     Heron.scratch.layermap.psol_mk_lesne_celky,
+    Heron.scratch.layermap.psol_cn_mikropovodia,
+    Heron.scratch.layermap.psol_cn_okrsky,
     Heron.scratch.layermap.psol_mk_tazba,
     Heron.scratch.layermap.psol_mk_tazba_nepriradena,
     Heron.scratch.layermap.psol_mk_vt1_4,

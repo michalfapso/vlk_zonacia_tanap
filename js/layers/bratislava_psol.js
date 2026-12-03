@@ -171,6 +171,8 @@ Heron.scratch.layermap.psol_bratislava_jprl_zhluky = new OpenLayers.Layer.Vector
   vrstva("psol_dl_bezzasah", "bezzasah - navrh SOP SR - DL", "bezzasah_navrh_sop_dl", psolBezzasahDlStyleMap);
   vrstva("psol_dl_riedkolesy", "riedkolesy - navrh SOP SR - DL", "riedkoles_navrh_sop_dl", psolRiedkolesyDlStyleMap);
   vrstva("psol_mk_lesne_celky", "Malé Karpaty — Lesné celky (všetky)", "mk_lesne_celky", psolLesneCelkyStyleMap);
+  vrstva("psol_cn_okrsky", "hniezdne okrsky CN", "cn_hniezdne_okrsky", psolCnOkrskyStyleMap);
+  vrstva("psol_cn_mikropovodia", "mikropovodia mimo okrskov CN", "cn_mikropovodia", psolCnMikropovodiaStyleMap);
   vrstva("psol_mk_tazba", "Malé Karpaty — Plánovaná ťažba (všetky LC)", "mk_tazba", psolTazbaVsetkyStyleMap);
   vrstva("psol_mk_tazba_nepriradena", "Malé Karpaty — Ťažba určená len na celý dielec", "mk_tazba_nepriradena", psolTazbaNepriradenaStyleMap);
   vrstva("psol_mk_vt1_4", "Malé Karpaty — Vekové triedy VT1-4", "mk_vt1_4", psolBratislavaVekStyleMap);
