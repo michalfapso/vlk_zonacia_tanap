@@ -257,6 +257,8 @@ layers = [
     Heron.scratch.layermap.psol_mk_lesne_celky,
     Heron.scratch.layermap.psol_cn_mikropovodia,
     Heron.scratch.layermap.psol_cn_okrsky,
+    Heron.scratch.layermap.psol_cn_otazky,
+    Heron.scratch.layermap.psol_cn_otazky_toky,
     Heron.scratch.layermap.psol_mk_efp_rozdiely,
     Heron.scratch.layermap.psol_mk_efp2,
     Heron.scratch.layermap.psol_mk_efp1,

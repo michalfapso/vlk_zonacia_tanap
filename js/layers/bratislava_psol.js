@@ -173,6 +173,8 @@ Heron.scratch.layermap.psol_bratislava_jprl_zhluky = new OpenLayers.Layer.Vector
   vrstva("psol_mk_lesne_celky", "Malé Karpaty — Lesné celky (všetky)", "mk_lesne_celky", psolLesneCelkyStyleMap);
   vrstva("psol_cn_okrsky", "hniezdne okrsky CN", "cn_hniezdne_okrsky", psolCnOkrskyStyleMap);
   vrstva("psol_cn_mikropovodia", "mikropovodia mimo okrskov CN", "cn_mikropovodia", psolCnMikropovodiaStyleMap);
+  vrstva("psol_cn_otazky", "otázky k okrskom CN (dočasné)", "cn_otazky", psolCnOtazkyStyleMap);
+  vrstva("psol_cn_otazky_toky", "toky k otázkam CN (dočasné)", "cn_otazky_toky", psolCnOtazkyTokyStyleMap);
   vrstva("psol_mk_efp1", "EFP1_návrh_šopsr_MK (bezzásah celoročný)", "efp1_navrh_sopsr_mk", psolEfp1StyleMap);
   vrstva("psol_mk_efp2", "EFP2_návrh_šopsr_MK (bezzásah sezónny)", "efp2_navrh_sopsr_mk", psolEfp2StyleMap);
   vrstva("psol_mk_efp_rozdiely", "EFP rozdiely PS CHKO a PS CHVÚ", "efp_rozdiely_chko_chvu", psolEfpRozdielyStyleMap);

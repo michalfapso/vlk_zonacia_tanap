@@ -144,6 +144,30 @@ var psolCnMikropovodiaStyleMap = new OpenLayers.StyleMap({"default": new OpenLay
   popis: function(f) { return f.layer && f.layer.map && f.layer.map.getZoom() >= 12 ? f.attributes.id : ""; }
 }})});
 
+// --- Dočasné: otázky k okrskom CN pre Jara, popis "číslo otázky: predmet" (scripts/generate_cn_otazky_layer.py) ---
+function psolCnOtazkyPopis(f) {
+  var z = f.layer && f.layer.map ? f.layer.map.getZoom() : 0;
+  return z >= 11 ? f.attributes.popis : (z >= 9 ? String(f.attributes.otazka) : "");
+}
+var psolCnOtazkyStyleMap = new OpenLayers.StyleMap({"default": new OpenLayers.Style({
+  fillColor: "#D7191C", fillOpacity: 0.15, strokeColor: "#D7191C", strokeWidth: 2.5, label: "${popis}",
+  fontColor: "#A50F15", fontSize: "12px", fontWeight: "bold", fontFamily: "Arial, sans-serif",
+  labelOutlineColor: "#FFFFFF", labelOutlineWidth: 3
+}, {context: {popis: psolCnOtazkyPopis}})});
+psolCnOtazkyStyleMap.styles["default"].addRules([
+  new OpenLayers.Rule({filter: new OpenLayers.Filter.Comparison({type: "==", property: "typ", value: "okrsok"}),
+    symbolizer: {fillOpacity: 0, strokeWidth: 4, strokeDashstyle: "dash"}}),
+  new OpenLayers.Rule({filter: new OpenLayers.Filter.Comparison({type: "==", property: "typ", value: "podcelok"}),
+    symbolizer: {fillOpacity: 0, strokeColor: "#7B4A12", fontColor: "#7B4A12", strokeWidth: 3, strokeDashstyle: "longdash"}}),
+  new OpenLayers.Rule({elseFilter: true})
+]);
+var psolCnOtazkyTokyStyleMap = new OpenLayers.StyleMap({"default": new OpenLayers.Style({
+  strokeColor: "#1F5FBF", strokeWidth: 3, label: "${nazov}", fontColor: "#1F5FBF", fontSize: "11px",
+  fontStyle: "italic", fontFamily: "Arial, sans-serif", labelOutlineColor: "#FFFFFF", labelOutlineWidth: 3
+}, {context: {
+  nazov: function(f) { return f.layer && f.layer.map && f.layer.map.getZoom() >= 12 ? f.attributes.nazov : ""; }
+}})});
+
 // --- Návrh ŠOP SR, PS CHKO Malé Karpaty: EFP1/EFP2 a rozdiely voči PS CHVÚ (popis kód: EFP v PS CHKO→PS CHVÚ, – = nie je v zozname) (scripts/generate_efp_sopsr_layers.py) ---
 function psolEfpStyleMap(fill, stroke) {
   return new OpenLayers.StyleMap({"default": new OpenLayers.Style({
