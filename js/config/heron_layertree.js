@@ -433,9 +433,7 @@ var treeTheme = [
     {
         text: "S-CHKO Malé Karpaty — plány lesov", expanded: true, draggable: true, children: [
                 {nodeType: "gx_layer", layer: "hniezdne okrsky CN"},
-                {nodeType: "gx_layer", layer: "mikropovodia mimo okrskov CN"},
-                {nodeType: "gx_layer", layer: "otázky k okrskom CN (dočasné)"},
-                {nodeType: "gx_layer", layer: "toky k otázkam CN (dočasné)"},
+                {nodeType: "gx_layer", layer: "mikropovodia pričlenené k okrskom CN"},
                 {nodeType: "gx_layer", layer: "EFP1_návrh_šopsr_MK (bezzásah celoročný)"},
                 {nodeType: "gx_layer", layer: "EFP2_návrh_šopsr_MK (bezzásah sezónny)"},
                 {nodeType: "gx_layer", layer: "EFP rozdiely PS CHKO a PS CHVÚ"},
