@@ -147,6 +147,7 @@ Heron.scratch.layermap.psol_bratislava_jprl_zhluky = new OpenLayers.Layer.Vector
 // Celý LC Bratislava, všetky LC v pôsobnosti S-CHKO Malé Karpaty (scripts/generate_tazba_vek_layers.py)
 // návrh ŠOP SR - DL (scripts/generate_stanovisko_dl_layers.py) a EFP z PS CHKO MK (scripts/generate_efp_sopsr_layers.py). Súbory sa sťahujú až pri zapnutí vrstvy.
 (function() {
+  var verzie = {mk_lesne_celky: 2, cn_hniezdne_okrsky: 2, cn_mikropovodia: 2};  // zvýš pri zmene dát
   function vrstva(id, nazov, subor, styleMap, kpl) {
     var format = new OpenLayers.Format.GeoJSON({
       internalProjection: new OpenLayers.Projection("EPSG:3857"), externalProjection: new OpenLayers.Projection("EPSG:4326"), ignoreExtraDims: true
@@ -157,7 +158,7 @@ Heron.scratch.layermap.psol_bratislava_jprl_zhluky = new OpenLayers.Layer.Vector
       };
     }
     Heron.scratch.layermap[id] = new OpenLayers.Layer.Vector(nazov, {
-      protocol: new OpenLayers.Protocol.HTTP({url: "bratislava_psol/" + subor + ".geojson?v=1", format: format}),
+      protocol: new OpenLayers.Protocol.HTTP({url: "bratislava_psol/" + subor + ".geojson?v=" + (verzie[subor] || 1), format: format}),
       strategies: [new OpenLayers.Strategy.Fixed()],
       styleMap: styleMap,
       isBaseLayer: false, hideInLegend: false, visibility: false
@@ -168,16 +169,28 @@ Heron.scratch.layermap.psol_bratislava_jprl_zhluky = new OpenLayers.Layer.Vector
   vrstva("psol_ba_lc_vt1_4", "PSoL Bratislava — Celý LC: Vekové triedy VT1-4", "ba_lc_vt1_4", psolBratislavaVekStyleMap);
   vrstva("psol_ba_lc_vt5_6", "PSoL Bratislava — Celý LC: VT5-6 (81-120r)", "ba_lc_vt5_6", psolBratislavaVT56StyleMap);
   vrstva("psol_ba_lc_vt7", "PSoL Bratislava — Celý LC: VT7 (120+r)", "ba_lc_vt7", psolBratislavaVT7StyleMap);
+  vrstva("psol_ba_lc_ochranne", "PSoL Bratislava — Celý LC: Ochranné lesy", "ba_lc_ochranne", psolOchranneStyleMap);
   vrstva("psol_dl_bezzasah", "bezzasah - navrh SOP SR - DL", "bezzasah_navrh_sop_dl", psolBezzasahDlStyleMap);
   vrstva("psol_dl_riedkolesy", "riedkolesy - navrh SOP SR - DL", "riedkoles_navrh_sop_dl", psolRiedkolesyDlStyleMap);
   vrstva("psol_mk_lesne_celky", "Malé Karpaty — Lesné celky (všetky)", "mk_lesne_celky", psolLesneCelkyStyleMap);
   vrstva("psol_cn_okrsky", "hniezdne okrsky CN", "cn_hniezdne_okrsky", psolCnOkrskyStyleMap);
+  vrstva("psol_cn_hranice", "hniezdne okrsky CN — hranice", "cn_okrsky_hranice", psolCnHraniceStyleMap);
+  (function(okrsky, hranice) {  // hranice sa zapínajú spolu s okrskami, v strome vrstiev nie sú
+    hranice.displayInLayerSwitcher = false;
+    hranice.hideInLegend = true;
+    hranice.searchable = false;
+    okrsky.events.on({visibilitychanged: function() {
+      setTimeout(function() { hranice.setVisibility(okrsky.getVisibility()); }, 0);
+    }});
+  })(Heron.scratch.layermap.psol_cn_okrsky, Heron.scratch.layermap.psol_cn_hranice);
+  vrstva("psol_cn_sporne", "hniezdne okrsky CN — sporné časti (na potvrdenie)", "cn_okrsky_sporne", psolCnSporneStyleMap);
   vrstva("psol_cn_mikropovodia", "mikropovodia pričlenené k okrskom CN", "cn_mikropovodia", psolCnMikropovodiaStyleMap);
   vrstva("psol_mk_efp1", "EFP1_návrh_šopsr_MK (bezzásah celoročný)", "efp1_navrh_sopsr_mk", psolEfp1StyleMap);
   vrstva("psol_mk_efp2", "EFP2_návrh_šopsr_MK (bezzásah sezónny)", "efp2_navrh_sopsr_mk", psolEfp2StyleMap);
   vrstva("psol_mk_efp_rozdiely", "EFP rozdiely PS CHKO a PS CHVÚ", "efp_rozdiely_chko_chvu", psolEfpRozdielyStyleMap);
   vrstva("psol_mk_tazba", "Malé Karpaty — Plánovaná ťažba (všetky LC)", "mk_tazba", psolTazbaVsetkyStyleMap);
   vrstva("psol_mk_tazba_nepriradena", "Malé Karpaty — Ťažba určená len na celý dielec", "mk_tazba_nepriradena", psolTazbaNepriradenaStyleMap);
+  vrstva("psol_mk_ochranne", "Malé Karpaty — Ochranné lesy", "mk_ochranne", psolOchranneStyleMap);
   vrstva("psol_mk_vt1_4", "Malé Karpaty — Vekové triedy VT1-4", "mk_vt1_4", psolBratislavaVekStyleMap);
   vrstva("psol_mk_vt5_6", "Malé Karpaty — VT5-6 (81-120r)", "mk_vt5_6", psolBratislavaVT56StyleMap);
   vrstva("psol_mk_vt7", "Malé Karpaty — VT7 (120+r)", "mk_vt7", psolBratislavaVT7StyleMap);

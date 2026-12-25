@@ -111,6 +111,10 @@ var psolTazbaNepriradenaStyleMap = new OpenLayers.StyleMap({"default": new OpenL
   fillColor: "#FFD54F", fillOpacity: 0.25, strokeColor: "#8A2E00", strokeWidth: 2, strokeDashstyle: "dot"
 })});
 // Hranice lesných celkov (ako PP Čergov)
+// Ochranné lesy (KL = O): farba ako cergovOchrStyleMap
+var psolOchranneStyleMap = new OpenLayers.StyleMap({"default": new OpenLayers.Style({
+  fillColor: "#D62728", fillOpacity: 0.6, strokeColor: "#8B0000", strokeWidth: 1
+})});
 var psolLesneCelkyStyleMap = new OpenLayers.StyleMap({"default": new OpenLayers.Style({
   strokeColor: "#8B5A2B", strokeWidth: 2.5, strokeDashstyle: "dashdot", fillOpacity: 0,
   label: "${nazov}", fontColor: "#5D3A1A", fontSize: "12px", fontWeight: "bold", fontFamily: "Arial, sans-serif",
@@ -132,9 +136,25 @@ var psolBezzasahDlStyleMap = psolNavrhDlStyleMap("#1450A0", "#0A2E60");
 var psolRiedkolesyDlStyleMap = psolNavrhDlStyleMap("#E6C200", "#7A6600");
 
 // --- Hniezdne okrsky bociana čierneho a mikropovodia k nim pričlenené, popis "id → okrsok" (scripts/generate_cn_okrsky.py) ---
+// Obrys kreslí psolCnHraniceStyleMap: čiary sú pripravené pre každý zoom `z`, aby šli pri hranici LC 5 px vedľa nej
+// (scripts/prisposob_cn_okrsky_lc.py).
 var psolCnOkrskyStyleMap = new OpenLayers.StyleMap({"default": new OpenLayers.Style({
-  fillColor: "#2E7D6B", fillOpacity: 0.25, strokeColor: "#0B3D33", strokeWidth: 2.5,
+  fillColor: "#2E7D6B", fillOpacity: 0.25, stroke: false,
   label: "${okrsok}", fontColor: "#0B3D33", fontSize: "16px", fontWeight: "bold", fontFamily: "Arial, sans-serif",
+  labelOutlineColor: "#FFFFFF", labelOutlineWidth: 3
+})});
+var psolCnHraniceStyleMap = new OpenLayers.StyleMap({"default": new OpenLayers.Style({
+  strokeColor: "#0B3D33", strokeWidth: 2.5, display: "${zobraz}"
+}, {context: {
+  zobraz: function(f) {
+    if (!f.layer || !f.layer.map) return "none";
+    var z = Math.round(Math.log(156543.0339 / f.layer.map.getResolution()) / Math.LN2);
+    return f.attributes.z === Math.max(9, Math.min(17, z)) ? "" : "none";
+  }
+}})});
+var psolCnSporneStyleMap = new OpenLayers.StyleMap({"default": new OpenLayers.Style({
+  fillColor: "#FF00C8", fillOpacity: 0.15, strokeColor: "#C4009A", strokeWidth: 2, strokeDashstyle: "dash", label: "${popis}",
+  fontColor: "#C4009A", fontSize: "11px", fontWeight: "bold", fontFamily: "Arial, sans-serif",
   labelOutlineColor: "#FFFFFF", labelOutlineWidth: 3
 })});
 var psolCnMikropovodiaStyleMap = new OpenLayers.StyleMap({"default": new OpenLayers.Style({

@@ -426,6 +426,7 @@ var treeTheme = [
                 {nodeType: "gx_layer", layer: "PSoL Bratislava — Celý LC: Vekové triedy VT1-4"},
                 {nodeType: "gx_layer", layer: "PSoL Bratislava — Celý LC: VT5-6 (81-120r)"},
                 {nodeType: "gx_layer", layer: "PSoL Bratislava — Celý LC: VT7 (120+r)"},
+                {nodeType: "gx_layer", layer: "PSoL Bratislava — Celý LC: Ochranné lesy"},
                 {nodeType: "gx_layer", layer: "bezzasah - navrh SOP SR - DL"},
                 {nodeType: "gx_layer", layer: "riedkolesy - navrh SOP SR - DL"}
         ]
@@ -433,6 +434,7 @@ var treeTheme = [
     {
         text: "S-CHKO Malé Karpaty — plány lesov", expanded: true, draggable: true, children: [
                 {nodeType: "gx_layer", layer: "hniezdne okrsky CN"},
+                {nodeType: "gx_layer", layer: "hniezdne okrsky CN — sporné časti (na potvrdenie)"},
                 {nodeType: "gx_layer", layer: "mikropovodia pričlenené k okrskom CN"},
                 {nodeType: "gx_layer", layer: "EFP1_návrh_šopsr_MK (bezzásah celoročný)"},
                 {nodeType: "gx_layer", layer: "EFP2_návrh_šopsr_MK (bezzásah sezónny)"},
@@ -464,7 +466,8 @@ var treeTheme = [
                 {nodeType: "gx_layer", layer: "Malé Karpaty — Ťažba určená len na celý dielec"},
                 {nodeType: "gx_layer", layer: "Malé Karpaty — Vekové triedy VT1-4"},
                 {nodeType: "gx_layer", layer: "Malé Karpaty — VT5-6 (81-120r)"},
-                {nodeType: "gx_layer", layer: "Malé Karpaty — VT7 (120+r)"}
+                {nodeType: "gx_layer", layer: "Malé Karpaty — VT7 (120+r)"},
+                {nodeType: "gx_layer", layer: "Malé Karpaty — Ochranné lesy"}
         ]
     },
 // PSOL_BRATISLAVA_TREE_END
