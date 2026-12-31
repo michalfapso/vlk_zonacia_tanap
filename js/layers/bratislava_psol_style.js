@@ -116,10 +116,26 @@ var psolOchranneStyleMap = new OpenLayers.StyleMap({"default": new OpenLayers.St
   fillColor: "#D62728", fillOpacity: 0.6, strokeColor: "#8B0000", strokeWidth: 1
 })});
 var psolLesneCelkyStyleMap = new OpenLayers.StyleMap({"default": new OpenLayers.Style({
-  strokeColor: "#8B5A2B", strokeWidth: 2.5, strokeDashstyle: "dashdot", fillOpacity: 0,
-  label: "${nazov}", fontColor: "#5D3A1A", fontSize: "12px", fontWeight: "bold", fontFamily: "Arial, sans-serif",
-  labelOutlineColor: "#FFFFFF", labelOutlineWidth: 3
+  strokeColor: "#8B5A2B", strokeWidth: 2.5, strokeDashstyle: "dashdot", fillOpacity: 0
 })});
+function psolWebZoom(f) {
+  return Math.round(Math.log(156543.0339 / f.layer.map.getResolution()) / Math.LN2);
+}
+// Názvy LC ako body (scripts/cn_popisy.py): LC v každom okrsku zvlášť, `zl` = najmenší zoom bez prekrytia, `dy` = posun
+// nahor v px. Kreslia sa len LC z layer.vidneKpl ({kpl: true}, "*" = všetky), pozri bratislava_psol.js.
+var psolLcPopisyStyleMap = new OpenLayers.StyleMap({"default": new OpenLayers.Style({
+  pointRadius: 0, fillOpacity: 0, stroke: false, display: "${zobraz}", label: "${popis}", labelYOffset: "${dy}",
+  fontColor: "#5D3A1A", fontSize: "12px", fontWeight: "bold", fontFamily: "Arial, sans-serif",
+  labelOutlineColor: "#FFFFFF", labelOutlineWidth: 3
+}, {context: {
+  dy: function(f) { return f.attributes.dy; },
+  popis: function(f) { return f.attributes.popis; },
+  zobraz: function(f) {
+    if (!f.layer || !f.layer.map) return "none";
+    var kpl = f.layer.vidneKpl || {};
+    return (kpl["*"] || kpl[f.attributes.kpl]) && psolWebZoom(f) >= f.attributes.zl ? "" : "none";
+  }
+}})});
 // --- Návrh ŠOP SR, S-CHKO Dunajské luhy (20.2.2025). `rozpor` = JPRL v oboch zoznamoch: purpurový hrubý obrys a popis ---
 function psolNavrhDlStyleMap(fill, stroke) {
   var s = new OpenLayers.Style({fillColor: fill, fillOpacity: 0.5, strokeColor: stroke, strokeWidth: 1.2});
@@ -137,26 +153,46 @@ var psolRiedkolesyDlStyleMap = psolNavrhDlStyleMap("#E6C200", "#7A6600");
 
 // --- Hniezdne okrsky bociana čierneho a mikropovodia k nim pričlenené, popis "id → okrsok" (scripts/generate_cn_okrsky.py) ---
 // Obrys kreslí psolCnHraniceStyleMap: čiary sú pripravené pre každý zoom `z`, aby šli pri hranici LC 5 px vedľa nej
-// (scripts/prisposob_cn_okrsky_lc.py).
+// (scripts/prisposob_cn_okrsky_lc.py). V tej istej vrstve sú aj body s číslami okrskov, posunuté o `dy` nad názov LC.
 var psolCnOkrskyStyleMap = new OpenLayers.StyleMap({"default": new OpenLayers.Style({
-  fillColor: "#2E7D6B", fillOpacity: 0.25, stroke: false,
-  label: "${okrsok}", fontColor: "#0B3D33", fontSize: "16px", fontWeight: "bold", fontFamily: "Arial, sans-serif",
-  labelOutlineColor: "#FFFFFF", labelOutlineWidth: 3
+  fillColor: "#2E7D6B", fillOpacity: 0.25, stroke: false
 })});
 var psolCnHraniceStyleMap = new OpenLayers.StyleMap({"default": new OpenLayers.Style({
-  strokeColor: "#0B3D33", strokeWidth: 2.5, display: "${zobraz}"
+  strokeColor: "#0B3D33", strokeWidth: 2.5, display: "${zobraz}", pointRadius: 0, fillOpacity: 0,
+  label: "${cislo}", labelYOffset: "${dy}", fontColor: "#0B3D33", fontSize: "18px", fontWeight: "bold",
+  fontFamily: "Arial, sans-serif", labelOutlineColor: "#FFFFFF", labelOutlineWidth: 3
 }, {context: {
+  cislo: function(f) { return f.attributes.okrsok || ""; },
+  dy: function(f) { return f.attributes.dy || 0; },
   zobraz: function(f) {
     if (!f.layer || !f.layer.map) return "none";
-    var z = Math.round(Math.log(156543.0339 / f.layer.map.getResolution()) / Math.LN2);
-    return f.attributes.z === Math.max(9, Math.min(17, z)) ? "" : "none";
+    return f.attributes.okrsok || f.attributes.z === Math.max(9, Math.min(17, psolWebZoom(f))) ? "" : "none";
   }
 }})});
-var psolCnSporneStyleMap = new OpenLayers.StyleMap({"default": new OpenLayers.Style({
-  fillColor: "#FF00C8", fillOpacity: 0.15, strokeColor: "#C4009A", strokeWidth: 2, strokeDashstyle: "dash", label: "${popis}",
-  fontColor: "#C4009A", fontSize: "11px", fontWeight: "bold", fontFamily: "Arial, sans-serif",
-  labelOutlineColor: "#FFFFFF", labelOutlineWidth: 3
-})});
+// Celé mikropovodia SHMÚ zasahujúce do CHKO a vodné toky z OSM (scripts/generate_cn_voda_layers.py), ako PP Čergov
+function psolPovodiaStyleMap(farba, minZoom) {
+  return new OpenLayers.StyleMap({"default": new OpenLayers.Style({
+    fillColor: farba, fillOpacity: 0.18, strokeColor: farba, strokeWidth: 2, label: "${popis}", fontColor: farba,
+    fontSize: "10px", fontWeight: "bold", fontFamily: "Arial, sans-serif", labelOutlineColor: "#FFFFFF", labelOutlineWidth: 3
+  }, {context: {
+    popis: function(f) {
+      if (!f.layer || !f.layer.map || psolWebZoom(f) < minZoom) return "";
+      return f.attributes.kod + "\n" + f.attributes.nazov + "\n" + f.attributes.plocha_km2.toFixed(1).replace(".", ",") + " km²";
+    }
+  }})});
+}
+var psolPovodiaDo10StyleMap = psolPovodiaStyleMap("#1565C0", 12);
+var psolPovodiaNad10StyleMap = psolPovodiaStyleMap("#6A1B9A", 12);
+var psolVodneTokyStyleMap = new OpenLayers.StyleMap({"default": new OpenLayers.Style({
+  strokeColor: "#0066CC", strokeWidth: "${sirka}", label: "${popis}", fontColor: "#0050A0", fontSize: "10px",
+  fontStyle: "italic", fontFamily: "Arial, sans-serif", labelOutlineColor: "#FFFFFF", labelOutlineWidth: 3
+}, {context: {
+  sirka: function(f) { return f.attributes.nazov ? 1.8 : 1; },
+  popis: function(f) {
+    return f.attributes.nazov && f.layer && f.layer.map && psolWebZoom(f) >= 13
+      && f.geometry.getLength() / f.layer.map.getResolution() > 150 ? f.attributes.nazov : "";
+  }
+}})});
 var psolCnMikropovodiaStyleMap = new OpenLayers.StyleMap({"default": new OpenLayers.Style({
   fillColor: "#FFB300", fillOpacity: 0.2, strokeColor: "#B23C00", strokeWidth: 1.5, label: "${popis}", fontColor: "#7A2900",
   fontSize: "10px", fontFamily: "Arial, sans-serif", labelOutlineColor: "#FFFFFF", labelOutlineWidth: 3

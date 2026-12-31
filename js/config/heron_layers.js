@@ -256,10 +256,12 @@ layers = [
     Heron.scratch.layermap.psol_dl_bezzasah,
     Heron.scratch.layermap.psol_dl_riedkolesy,
     Heron.scratch.layermap.psol_mk_lesne_celky,
+    Heron.scratch.layermap.psol_mk_povodia_nad10,
+    Heron.scratch.layermap.psol_mk_povodia_do10,
+    Heron.scratch.layermap.psol_mk_vodne_toky,
     Heron.scratch.layermap.psol_cn_mikropovodia,
     Heron.scratch.layermap.psol_cn_okrsky,
     Heron.scratch.layermap.psol_cn_hranice,
-    Heron.scratch.layermap.psol_cn_sporne,
     Heron.scratch.layermap.psol_mk_efp_rozdiely,
     Heron.scratch.layermap.psol_mk_efp2,
     Heron.scratch.layermap.psol_mk_efp1,
@@ -289,6 +291,7 @@ layers = [
     Heron.scratch.layermap.psol_mk_lc_GS117,
     Heron.scratch.layermap.psol_mk_lc_GS069,
     Heron.scratch.layermap.psol_mk_lc_GS094,
+    Heron.scratch.layermap.psol_mk_lc_popisy,
 // PSOL_BRATISLAVA_LAYERS_END
 
 // PSOL_STARINA_LAYERS_START

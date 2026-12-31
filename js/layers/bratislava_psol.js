@@ -147,7 +147,7 @@ Heron.scratch.layermap.psol_bratislava_jprl_zhluky = new OpenLayers.Layer.Vector
 // Celý LC Bratislava, všetky LC v pôsobnosti S-CHKO Malé Karpaty (scripts/generate_tazba_vek_layers.py)
 // návrh ŠOP SR - DL (scripts/generate_stanovisko_dl_layers.py) a EFP z PS CHKO MK (scripts/generate_efp_sopsr_layers.py). Súbory sa sťahujú až pri zapnutí vrstvy.
 (function() {
-  var verzie = {mk_lesne_celky: 2, cn_hniezdne_okrsky: 2, cn_mikropovodia: 2};  // zvýš pri zmene dát
+  var verzie = {mk_lesne_celky: 2, cn_hniezdne_okrsky: 3, cn_mikropovodia: 3, cn_okrsky_hranice: 2};  // zvýš pri zmene dát
   function vrstva(id, nazov, subor, styleMap, kpl) {
     var format = new OpenLayers.Format.GeoJSON({
       internalProjection: new OpenLayers.Projection("EPSG:3857"), externalProjection: new OpenLayers.Projection("EPSG:4326"), ignoreExtraDims: true
@@ -183,8 +183,10 @@ Heron.scratch.layermap.psol_bratislava_jprl_zhluky = new OpenLayers.Layer.Vector
       setTimeout(function() { hranice.setVisibility(okrsky.getVisibility()); }, 0);
     }});
   })(Heron.scratch.layermap.psol_cn_okrsky, Heron.scratch.layermap.psol_cn_hranice);
-  vrstva("psol_cn_sporne", "hniezdne okrsky CN — sporné časti (na potvrdenie)", "cn_okrsky_sporne", psolCnSporneStyleMap);
   vrstva("psol_cn_mikropovodia", "mikropovodia pričlenené k okrskom CN", "cn_mikropovodia", psolCnMikropovodiaStyleMap);
+  vrstva("psol_mk_povodia_do10", "mikropovodia do 10 km²", "cn_povodia_do10", psolPovodiaDo10StyleMap);
+  vrstva("psol_mk_povodia_nad10", "mikropovodia nad 10 km²", "cn_povodia_nad10", psolPovodiaNad10StyleMap);
+  vrstva("psol_mk_vodne_toky", "vodné toky", "mk_vodne_toky", psolVodneTokyStyleMap);
   vrstva("psol_mk_efp1", "EFP1_návrh_šopsr_MK (bezzásah celoročný)", "efp1_navrh_sopsr_mk", psolEfp1StyleMap);
   vrstva("psol_mk_efp2", "EFP2_návrh_šopsr_MK (bezzásah sezónny)", "efp2_navrh_sopsr_mk", psolEfp2StyleMap);
   vrstva("psol_mk_efp_rozdiely", "EFP rozdiely PS CHKO a PS CHVÚ", "efp_rozdiely_chko_chvu", psolEfpRozdielyStyleMap);
@@ -218,4 +220,24 @@ Heron.scratch.layermap.psol_bratislava_jprl_zhluky = new OpenLayers.Layer.Vector
   ].forEach(function(lc) {
     vrstva("psol_mk_lc_" + lc[0], "LC " + lc[1] + " (" + lc[0] + ")", "mk_lesne_celky", psolLesneCelkyStyleMap, lc[0]);
   });
+  vrstva("psol_mk_lc_popisy", "Malé Karpaty — Názvy lesných celkov", "mk_lc_popisy", psolLcPopisyStyleMap);
+  (function(vrstvy, popisy) {  // názvy sa zapínajú s vrstvou všetkých alebo jednotlivých LC, v strome vrstiev nie sú
+    popisy.displayInLayerSwitcher = false;
+    popisy.hideInLegend = true;
+    popisy.searchable = false;
+    function obnov() {
+      popisy.vidneKpl = {};
+      Object.keys(vrstvy).forEach(function(id) {
+        var m = /^psol_mk_(?:lc_([A-Z]+\d+)|lesne_celky)$/.exec(id);
+        if (m && vrstvy[id].getVisibility()) popisy.vidneKpl[m[1] || "*"] = true;
+      });
+      popisy.setVisibility(Object.keys(popisy.vidneKpl).length > 0);
+      if (popisy.map && popisy.getVisibility()) popisy.redraw();
+    }
+    Object.keys(vrstvy).forEach(function(id) {
+      if (/^psol_mk_(lc_[A-Z]+\d+|lesne_celky)$/.test(id)) {
+        vrstvy[id].events.on({visibilitychanged: function() { setTimeout(obnov, 0); }});
+      }
+    });
+  })(Heron.scratch.layermap, Heron.scratch.layermap.psol_mk_lc_popisy);
 })();
